@@ -9,6 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Anchor, ArrowRight, Loader2 } from "lucide-react";
 import logoPath from "@assets/sevsu_logo_1779329825153.png";
 import { useToast } from "@/hooks/use-toast";
