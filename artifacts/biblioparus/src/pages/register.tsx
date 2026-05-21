@@ -36,7 +36,7 @@ export default function Register() {
       name: "",
       email: "",
       password: "",
-      role: RegisterInputRole.student,
+      role: "student",
       university: "SevSU",
     },
   });
@@ -136,7 +136,7 @@ export default function Register() {
                             <FormItem>
                               <FormLabel className="[&:has([data-state=checked])>div]:border-primary [&:has([data-state=checked])>div]:bg-primary/5 cursor-pointer">
                                 <FormControl>
-                                  <RadioGroupItem value={RegisterInputRole.student} className="sr-only" />
+                                  <RadioGroupItem value="student" className="sr-only" />
                                 </FormControl>
                                 <div className="border-2 border-border rounded-lg p-4 text-center hover:bg-muted/50 transition-colors">
                                   <GraduationCap className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
@@ -147,7 +147,7 @@ export default function Register() {
                             <FormItem>
                               <FormLabel className="[&:has([data-state=checked])>div]:border-secondary [&:has([data-state=checked])>div]:bg-secondary/5 cursor-pointer">
                                 <FormControl>
-                                  <RadioGroupItem value={RegisterInputRole.teacher} className="sr-only" />
+                                  <RadioGroupItem value="teacher" className="sr-only" />
                                 </FormControl>
                                 <div className="border-2 border-border rounded-lg p-4 text-center hover:bg-muted/50 transition-colors">
                                   <BookOpen className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
