@@ -3,29 +3,31 @@ import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { 
-  LogOut, 
-  User, 
-  Settings, 
-  BookOpen, 
+import {
+  LogOut,
+  User,
+  Settings,
+  BookOpen,
   Home,
   Bookmark,
   Shield,
   Menu,
   Moon,
-  Sun
+  Sun,
+  Languages,
 } from "lucide-react";
 import logoPath from "@assets/sevsu_logo_1779329825153.png";
 import { useTheme } from "next-themes";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useI18n } from "@/lib/i18n";
 
 interface LayoutProps {
   children: ReactNode;
@@ -35,20 +37,15 @@ export function Layout({ children }: LayoutProps) {
   const { user, logout, isAuthenticated } = useAuth();
   const [location] = useLocation();
   const { theme, setTheme } = useTheme();
-
-  const isPublicPage = location === "/" || location === "/login" || location === "/register";
+  const { t, lang, setLang } = useI18n();
 
   const navItems = [
-    { href: "/dashboard", label: "Dashboard", icon: Home, show: isAuthenticated },
-    { href: "/materials", label: "Library", icon: BookOpen, show: true },
-    { href: "/subjects", label: "Subjects", icon: BookOpen, show: true },
-    { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, show: isAuthenticated },
-    { href: "/admin", label: "Admin", icon: Shield, show: user?.role === "admin" },
+    { href: "/dashboard", label: t("nav.dashboard"), icon: Home, show: isAuthenticated },
+    { href: "/materials", label: t("nav.library"), icon: BookOpen, show: true },
+    { href: "/subjects", label: t("nav.subjects"), icon: BookOpen, show: true },
+    { href: "/bookmarks", label: t("nav.bookmarks"), icon: Bookmark, show: isAuthenticated },
+    { href: "/admin", label: t("nav.admin"), icon: Shield, show: user?.role === "admin" },
   ];
-
-  const handleLogout = () => {
-    logout();
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -96,10 +93,21 @@ export function Layout({ children }: LayoutProps) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button 
-              variant="ghost" 
-              size="icon" 
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLang(lang === "en" ? "ru" : "en")}
+              className="gap-1.5 font-semibold text-xs px-2.5"
+              title="Switch language"
+            >
+              <Languages className="h-4 w-4" />
+              {lang === "en" ? "RU" : "EN"}
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -121,38 +129,36 @@ export function Layout({ children }: LayoutProps) {
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none">{user?.name}</p>
-                      <p className="text-xs leading-none text-muted-foreground">
-                        {user?.email}
-                      </p>
+                      <p className="text-xs leading-none text-muted-foreground">{user?.email}</p>
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <Link href={`/profile/${user?.id}`} className="cursor-pointer flex items-center w-full">
                       <User className="mr-2 h-4 w-4" />
-                      <span>Profile</span>
+                      <span>{t("nav.profile")}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/profile/settings" className="cursor-pointer flex items-center w-full">
                       <Settings className="mr-2 h-4 w-4" />
-                      <span>Settings</span>
+                      <span>{t("nav.settings")}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-red-600 dark:text-red-400 cursor-pointer">
+                  <DropdownMenuItem onClick={logout} className="text-red-600 dark:text-red-400 cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>{t("nav.logout")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 ml-1">
                 <Link href="/login">
-                  <Button variant="ghost" size="sm">Sign In</Button>
+                  <Button variant="ghost" size="sm">{t("nav.signIn")}</Button>
                 </Link>
                 <Link href="/register">
-                  <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">Sign Up</Button>
+                  <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">{t("nav.signUp")}</Button>
                 </Link>
               </div>
             )}
@@ -167,7 +173,7 @@ export function Layout({ children }: LayoutProps) {
       <footer className="py-6 md:px-8 md:py-0 border-t border-border/40">
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:h-16 md:flex-row">
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            Built by <span className="font-semibold text-primary">SevSU</span>. A digital sea library.
+            Built by <span className="font-semibold text-primary">SevSU</span>. {t("footer.tagline")}
           </p>
         </div>
       </footer>
